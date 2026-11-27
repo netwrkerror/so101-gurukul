@@ -22,7 +22,7 @@ Unchanged from project 01:
 
 Keys, as the runner records them:
 
-- `n` during a trial: only after a success (the toy released in the bowl). The runner logs it as a success.
+- `n` during a trial: only after a success (the toy released in the bowl). The runner logs it as a success. (Project 04 renamed this label `ended_early`, because its protocol also allows `n` when a failure is certain.)
 - A failure always runs to the 45-second limit, even when it is clearly lost. The runner logs a timeout as a failure.
 - `r` during a trial: only for a setup mistake, such as the toy on the wrong spot. The trial is voided, listed below with its reason, and run again. A policy failure is never voided.
 - `q`: ends the session; the arm returns to the start pose first.

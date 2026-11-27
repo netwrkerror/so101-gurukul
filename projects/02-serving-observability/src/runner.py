@@ -15,7 +15,7 @@ needs and the stock client lacks:
   never sends (project 04: SmolVLA's camera slots are named camera1 to camera3).
 
 Keys, read from the terminal (keep it focused), the same as ``lerobot-rollout``:
-    n or Right arrow   start the next trial; during a trial, end it after a success
+    n or Right arrow   start the next trial; during a trial, end it (after a success, or a certain failure)
     r or Left arrow    during a trial, void it after a setup mistake and run it again
     q or Esc           stop the session (the arm returns to the start pose first)
 
@@ -396,7 +396,10 @@ def main(cfg: RunnerConfig):
             elif events["rerecord_episode"]:
                 ended_by = "voided"
             elif events["exit_early"]:
-                ended_by = "success"
+                # The operator ended it: after a success, or (project 01's protocol) when a failure
+                # was certain. The outcome is the operator's, recorded with the results. Logs from
+                # before project 04 call this "success" (project 02 used n only after a success).
+                ended_by = "ended_early"
             else:
                 ended_by = "timeout"
             events["exit_early"] = False
