@@ -570,3 +570,14 @@ The final checkpoint of each run is the one evaluated, chosen now, before any ev
 - **ACT is not run at 0.25:** its chunks are deterministic and 100 actions long, so the setting is expected to change it little. That is an expectation, not a measurement, so SmolVLA at 0.25 against ACT at 0.5 is reported as not like for like.
 - **The practice round at 0.25** checks that the queue does not run dry too often at that setting; if it does, this condition is reconsidered before the session.
 - **Lighting:** the practice trials were darker (front brightness 87 to 97) than project 01's and project 03's evaluations (118 to 137); the session needs the evaluation lighting.
+
+## 2026-11-30: Project 04 step 6: restart the arm evaluation over two evenings
+
+**Decision:** The first attempt at the 60-trial evaluation is abandoned and restarted from trial 1 for all three conditions, over two evenings: runs 1 to 3 (SmolVLA 0.5, ACT 0.5, SmolVLA 0.25, block 1 each) on the first, runs 4 to 6 (SmolVLA 0.25, ACT 0.5, SmolVLA 0.5, block 2 each) on the second. New recording names (`causalerror/p04_eval2_...`) and a new trial log. The abandoned attempt's results and recordings are reported in full in `projects/04-smolvla/results/evaluation.md` and not counted. Two rules are made explicit: `r` (void) only for a setup mistake found before the policy moves, and the operator stands out of the light for the whole trial. The runner now drops an interrupted trial with under 1 second of frames instead of saving it.
+
+**Why:**
+
+- **The first attempt drifted from the design:** runs 1 and 2 ran on the evening of 2026-11-27, run 3 the next morning, and run 3 stopped at a follower disconnect, leaving three runs spread over two days and two times of day. Five attempts were voided 21 to 43 seconds into a trial for shadows on the scene, which the recordings cannot confirm or rule out.
+- **The restart applies to every condition equally,** and the two-evening order gives each condition one block per evening, so neither evening favors one.
+- **Reporting the abandoned attempt:** its outcomes were seen before the restart (SmolVLA 0.5: 1/10 counting first attempts, 2/10 accepting the voids; ACT 0.5: 6/10 and 8/10), so leaving them out would make the restart look like a second try for a better number.
+- **The runner change:** at the disconnect, the runner saved the interrupted trial's single frame as an episode, and LeRobot 0.6.0's finalize step then failed, so the recording lost its episode index (its data and videos are intact). A trial interrupted that early is voided anyway, so its frames are not needed.

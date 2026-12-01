@@ -290,8 +290,22 @@ def wait_for_start(events: dict) -> bool:
         time.sleep(0.05)
 
 
+MIN_INTERRUPTED_FRAMES = 30  # 1 s at 30 fps
+
+
 def safe_save(client: TrialClient) -> int | None:
-    """Save a trial cut short by an error, if possible; otherwise drop its frames."""
+    """Save a trial cut short by an error, if possible; otherwise drop its frames.
+
+    A trial interrupted within its first second (for example, the follower stopped answering
+    at the start) is dropped, not saved: in project 04 a 1-frame episode made LeRobot 0.6.0's
+    finalize step fail, which left the session's recording without its episode index.
+    """
+    if client.dataset is None or not client.dataset.has_pending_frames():
+        return None
+    if client.dataset.writer.episode_buffer["size"] < MIN_INTERRUPTED_FRAMES:
+        print("The interrupted trial recorded under 1 s; its frames are dropped (the trial is logged).")
+        client.dataset.clear_episode_buffer()
+        return None
     try:
         return client.save_trial_recording()
     except Exception as e:
