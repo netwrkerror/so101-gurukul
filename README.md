@@ -10,6 +10,8 @@ Project 02 is complete. The same policy, run as a separate policy server that th
 
 Project 03 is complete. A Ray pipeline scored 77,486 public SO-100/SO-101 episodes from their joint data and a 50 GB video shortlist inside an isolated container, checked the scores against a blind manual review, and built two training sets: our 45 episodes plus 135 curated public episodes (S2), or plus 135 random ones (S3). On the arm, S2 succeeded in **15 of 20 trials** and S3 in **8 of 20**, the same evening, in balanced blocks: suggestive (p = 0.054), not conclusive, and concentrated at one of the three spots. Offline, all three policies predicted held-out demonstrations equally well. See [`projects/03-ray-curation/results/summary.md`](projects/03-ray-curation/results/summary.md).
 
+Project 04 is complete. SmolVLA, a pretrained vision-language-action model (about 450 million parameters), was fine-tuned on the same 45 demonstrations and served the same way as ACT. On the arm it succeeded in **3 of 20 trials** against ACT's **10 of 20**, over the same two evening sessions (p = 0.041); at a second serving setting it scored 5 of 20. All of SmolVLA's successes were at one of the three spots: the recorded joint angles show it turned toward that spot wherever the toy was. Offline, it predicted held-out demonstrations more closely than ACT. The project also fixed two ways LeRobot 0.6.0's policy server would have fed SmolVLA different images from training. See [`projects/04-smolvla/results/summary.md`](projects/04-smolvla/results/summary.md).
+
 ## Hardware
 
 | Item | Value |
@@ -76,6 +78,7 @@ On macOS, LeRobot commands print an `objc` warning about duplicate `AVFFrameRece
 | `projects/01-baseline-act` | Complete: 10/20 on the real arm ([summary](projects/01-baseline-act/results/summary.md)) |
 | `projects/02-serving-observability` | Complete: 9/20 through the served setup ([summary](projects/02-serving-observability/results/summary.md)) |
 | `projects/03-ray-curation` | Complete: curated public data 15/20, random public data 8/20 ([summary](projects/03-ray-curation/results/summary.md)) |
+| `projects/04-smolvla` | Complete: SmolVLA 3/20 against ACT 10/20, same sessions ([summary](projects/04-smolvla/results/summary.md)) |
 
 ## Repo guide
 

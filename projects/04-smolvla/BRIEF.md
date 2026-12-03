@@ -61,3 +61,6 @@ Ordered, each one branch and PR. Steps 5 and 6 move the arm.
 - Other VLAs in LeRobot 0.6.0 (for example π0, π0.5, GR00T).
 - Fixing the follower disconnects (power supply, USB, a read retry).
 - Fine-tuning the vision encoder, or a longer training budget.
+- Why SmolVLA turned toward spot A wherever the toy was (`results/spot_analysis.md`): run it from rest on recorded frames with the toy at each spot, measure how much its actions change with the camera images, and try other camera mappings.
+- The follower disconnects in this project came at the start of a run's tenth trial, after 7 to 8 minutes of running; worth testing for something that builds up (power supply, bus, temperature), together with a read retry.
+- Rebuild the episode index of the abandoned first attempt's run 3 recording (`causalerror/p04_eval_smolvla_t025_b1`, local; data and videos intact), if those recordings are ever needed.
